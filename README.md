@@ -116,6 +116,14 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: `cmd_search` raises `UsageError("the pattern is empty")` (exit 2) for an empty/whitespace-only pattern; add unit tests and changelog fragment.
 - Checks: `py_compile` passed for the changed files; pytest/ruff not run because the engine venv dependencies could not be installed (network blocked).
 
+### Tejo0507/anyface #389 — keep a leading line break in web output
+- Issue: [#345](https://github.com/Tejo0507/anyface/issues/345)
+- PR: [#389](https://github.com/Tejo0507/anyface/pull/389)
+- Branch: `fix/leading-newline-web` → `main`
+- Root cause: browsers drop a single newline immediately after `<pre>`/`<textarea>` start tags, so results beginning with `\n` lost their first line break in rendering and the Copy button.
+- Fix: add one newline after the start tag only when the text already starts with a newline, covering visible result blocks, hidden copy blocks, and textarea outputs.
+- Checks: pytest 317 passed / 140 skipped (optional extras unavailable); interface/web/more_types 153 passed; ruff check/format clean; mypy changed files clean.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
