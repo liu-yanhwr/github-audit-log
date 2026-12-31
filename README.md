@@ -92,9 +92,35 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: track the current exhibit index on the modal, handle ArrowLeft/ArrowRight only while the modal is open, ignore events from form fields, wrap at both ends, and prevent default scrolling. Added a dependency-free fake-DOM test.
 - Checks: `node --check script.js`; fake-DOM test 13/13 passed.
 
+### esploro-group/carveout #137 — validate `--sign-out` inputs
+- Issue: [#135](https://github.com/esploro-group/carveout/issues/135)
+- PR: [#137](https://github.com/esploro-group/carveout/pull/137)
+- Branch: `fix/sign-out-validation` → `main`
+- Root cause: `--sign-out` could be passed without `--sign`, or resolve to the same file as `--sign`/facts, causing unclear behavior or overwriting inputs.
+- Fix: make `--sign-out` without `--sign` a usage error (exit 2), and refuse when `--sign-out` resolves to the signing key or facts file; add tests and changelog entry.
+- Checks: `pytest tests/test_sign.py -q` 42 passed; ruff check/format clean.
+- Status: **Merged** by maintainer 2026-12-31.
+
+### aryankahar31/runx #109 — document cache path JSON
+- Issue: [#100](https://github.com/aryankahar31/runx/issues/100)
+- PR: [#109](https://github.com/aryankahar31/runx/pull/109)
+- Branch: `docs/cache-dir-json` → `main`
+- Change: document the exact `runx --json cache dir` contract (`{"path": ".../runtimes"}`), clarify it is the cache directory rather than `RUNX_HOME`, and add `jq`/`sed` parsing examples plus how to recover `RUNX_HOME`.
+- Checks: contract verified from `src/cli_cache.rs` and existing integration test; `cargo fmt --check` passes. `cargo build/test` not run because crates.io was unreachable and locked crates were missing.
+
+### Raven-Scout/Scout #1302 — refuse empty KB search pattern
+- Issue: [#1294](https://github.com/Raven-Scout/Scout/issues/1294)
+- PR: [#1302](https://github.com/Raven-Scout/Scout/pull/1302)
+- Branch: `fix/kb-search-empty-pattern` → `main`
+- Root cause: an empty string is a valid regex matching every line, so `scoutctl kb search ""` walked the vault and printed unrelated output instead of rejecting the pattern.
+- Fix: `cmd_search` raises `UsageError("the pattern is empty")` (exit 2) for an empty/whitespace-only pattern; add unit tests and changelog fragment.
+- Checks: `py_compile` passed for the changed files; pytest/ruff not run because the engine venv dependencies could not be installed (network blocked).
+
 ## Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — merged 2026-12-31.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — merged 2026-12-31.
+- [stackshy/cloudemu #2375](https://github.com/stackshy/cloudemu/pull/2375) — merged 2026-12-31.
+- [esploro-group/carveout #137](https://github.com/esploro-group/carveout/pull/137) — merged 2026-12-31.
 
 ## Notes
 - All PRs above are open at the time of writing unless listed under Merged; this log is updated as they are reviewed or merged.
