@@ -124,11 +124,20 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: add one newline after the start tag only when the text already starts with a newline, covering visible result blocks, hidden copy blocks, and textarea outputs.
 - Checks: pytest 317 passed / 140 skipped (optional extras unavailable); interface/web/more_types 153 passed; ruff check/format clean; mypy changed files clean.
 
+### puneet-chandna/Lattora #73 — record DISK_LOW when final status cannot be saved
+- Issue: [#72](https://github.com/puneet-chandna/Lattora/issues/72)
+- PR: [#73](https://github.com/puneet-chandna/Lattora/pull/73)
+- Branch: `fix/disk-full-status` → `main`
+- Root cause: a full disk at the end of a run could leave `runner.json` stale and `runner.json.tmp` behind, making the run look lost and the explanation guess "killed, or disk full".
+- Fix: reserve a 64 KiB `runner.reserve` file at start, release it immediately before the final save, retry the small final record as `failed` + `DISK_LOW` if needed, clean up the temp file on save failure, and map engine-noticed full-disk errors to `DISK_LOW` in `lattora explain`.
+- Checks: Windows logic harness `check-fix.py` 17 checks passed; POSIX unittest suite requires Linux/macOS and was not run on this Windows workstation.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [stackshy/cloudemu #2375](https://github.com/stackshy/cloudemu/pull/2375) — merged 2026-12-31.
 - [esploro-group/carveout #137](https://github.com/esploro-group/carveout/pull/137) — merged 2026-12-31.
+- [Tejo0507/anyface #389](https://github.com/Tejo0507/anyface/pull/389) — merged 2026-12-31.
 
 ## Notes
 - All PRs above are open at the time of writing unless listed under Merged; this log is updated as they are reviewed or merged.
