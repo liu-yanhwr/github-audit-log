@@ -154,6 +154,7 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - [stackshy/cloudemu #2375](https://github.com/stackshy/cloudemu/pull/2375) — merged 2026-12-31.
 - [esploro-group/carveout #137](https://github.com/esploro-group/carveout/pull/137) — merged 2026-12-31.
 - [Tejo0507/anyface #389](https://github.com/Tejo0507/anyface/pull/389) — merged 2026-12-31.
+- [wuisabel-gif/MemWhale #1040](https://github.com/wuisabel-gif/MemWhale/pull/1040) — merged 2026-12-31.
 
 ## Notes
 - All PRs above are open at the time of writing unless listed under Merged; this log is updated as they are reviewed or merged.
