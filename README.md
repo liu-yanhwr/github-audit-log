@@ -28,5 +28,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: explicit kind → ID field map for task/episode/step/dataset_snapshot; test asserts the actual ID is printed.
 - Checks: `pytest` (478 passed, 93.34% coverage), `ruff check .`, `mypy agentversion`.
 
+### decimal-labs/skillevaluation #8 — warn when --runs is clamped
+- Issue: [#6](https://github.com/decimal-labs/skillevaluation/issues/6)
+- PR: [#8](https://github.com/decimal-labs/skillevaluation/pull/8)
+- Branch: `fix/runs-cap-warning` → `main`
+- Root cause: the CLI passed `--runs` to `run_suite`, which silently clamped it to 1–10.
+- Fix: a CLI-side clamp check warns on stderr for values above 10 or below 1, using `_MAX_RUNS` from the orchestrator as the single source of truth; `--json` stdout stays valid.
+- Checks: targeted tests 5 passed; full suite 586 passed (30 pre-existing Windows-unsupported failures); `ruff` passed.
+
 ## Notes
 - All PRs above are open at the time of writing; this log is updated as they are reviewed or merged.
