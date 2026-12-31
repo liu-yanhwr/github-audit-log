@@ -155,6 +155,14 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: new `examples/classification_persistence.rs` fits a decision tree on labels 2 and 7, saves it to a temp path, reloads it, and asserts raw-feature predictions, class labels, and the probability matrix match; `src/cookbook.rs` embeds the example and `docs/persistence.md` links it.
 - Checks: `cargo run --example classification_persistence` exit 0; `cargo test` 11 unit + 120 integration + 36 doctests pass; `cargo fmt --check` clean; clippy fails only on a pre-existing lint outside the diff.
 
+### seanpurvisai/demarly #95 — deliver replies to the intended open handoff
+- Issue: [#60](https://github.com/seanpurvisai/demarly/issues/60)
+- PR: [#95](https://github.com/seanpurvisai/demarly/pull/95)
+- Branch: `fix/directed-handoff-reply` → `main`
+- Root cause: a directed reply to a named agent could create a new handoff behind its unanswered question, and an unaddressed reply could be assigned to the wrong worker when several agents were waiting.
+- Fix: route a single `@agent` mention to that agent's open handoff (answering a `needs_input` question or adding a follow-up), ask for a reply choice when several agents/handoffs are waiting, and update the desk composer/docs to match.
+- Checks: `py_compile` passed; pytest rules tests 31 passed; vitest messages tests 18 passed; full Postgres/web typecheck suite not run on this offline host.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
