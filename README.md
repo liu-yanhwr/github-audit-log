@@ -132,6 +132,14 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: reserve a 64 KiB `runner.reserve` file at start, release it immediately before the final save, retry the small final record as `failed` + `DISK_LOW` if needed, clean up the temp file on save failure, and map engine-noticed full-disk errors to `DISK_LOW` in `lattora explain`.
 - Checks: Windows logic harness `check-fix.py` 17 checks passed; POSIX unittest suite requires Linux/macOS and was not run on this Windows workstation.
 
+### wuisabel-gif/MemWhale #1040 — report size limit instead of invalid UTF-8
+- Issue: [#1039](https://github.com/wuisabel-gif/MemWhale/issues/1039)
+- PR: [#1040](https://github.com/wuisabel-gif/MemWhale/pull/1040)
+- Branch: `fix/prompt-size-limit` → `main`
+- Root cause: `read_stdin` read one extra byte to detect overflow, which could be the first byte of a multi-byte UTF-8 character; decoding then reported "invalid UTF-8" instead of the size limit.
+- Fix: read raw bytes up to 64 KiB + 1, check `len > 64 KiB` before decoding, and only then call `String::from_utf8`; malformed UTF-8 within the limit still gets the UTF-8 error.
+- Checks: isolated prompt tests 9 passed; `cargo test -p memorywhale-cli` 653 passed; `cargo fmt`/`clippy` clean; manual binary checks passed.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
