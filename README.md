@@ -116,9 +116,9 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: `cmd_search` raises `UsageError("the pattern is empty")` (exit 2) for an empty/whitespace-only pattern; add unit tests and changelog fragment.
 - Checks: `py_compile` passed for the changed files; pytest/ruff not run because the engine venv dependencies could not be installed (network blocked).
 
-## Merged
-- [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — merged 2026-12-31.
-- [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — merged 2026-12-31.
+## Landed / Merged
+- [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
+- [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [stackshy/cloudemu #2375](https://github.com/stackshy/cloudemu/pull/2375) — merged 2026-12-31.
 - [esploro-group/carveout #137](https://github.com/esploro-group/carveout/pull/137) — merged 2026-12-31.
 
