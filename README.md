@@ -52,5 +52,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: pass the declared names map, reject undeclared forced names and unknown modes with `llm.ErrUnsupported`; add offline unit tests and changelog entry.
 - Checks: `go test ./...`, `go test -race ./...`, `go vet ./...`, `go build ./...`, `gofmt` clean.
 
+### study8677/PDFSpilit #16 — preview output PDF count for interval splits
+- Issue: [#12](https://github.com/study8677/PDFSpilit/issues/12)
+- PR: [#16](https://github.com/study8677/PDFSpilit/pull/16)
+- Branch: `feat/interval-output-preview` → `main`
+- Root cause: the interval split form asked for pages-per-file but did not show how many PDFs would be generated.
+- Fix: add an accessible live preview that mirrors the backend grouping (`range(0, num_pages, interval)`), showing the file count and final file's page count; clear it on invalid input or mode switch.
+- Checks: Node preview tests 12 passed; pytest template tests 7 passed.
+
 ## Notes
 - All PRs above are open at the time of writing; this log is updated as they are reviewed or merged.
