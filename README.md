@@ -140,6 +140,14 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: read raw bytes up to 64 KiB + 1, check `len > 64 KiB` before decoding, and only then call `String::from_utf8`; malformed UTF-8 within the limit still gets the UTF-8 error.
 - Checks: isolated prompt tests 9 passed; `cargo test -p memorywhale-cli` 653 passed; `cargo fmt`/`clippy` clean; manual binary checks passed.
 
+### cmccomb/rust-automl #105 — preserve preprocessor state on failed refit
+- Issue: [#98](https://github.com/cmccomb/rust-automl/issues/98)
+- PR: [#105](https://github.com/cmccomb/rust-automl/pull/105)
+- Branch: `fix/preprocessor-refit-atomic` → `main`
+- Root cause: `Preprocessor::fit_transform` cleared the previous fitted steps before fitting, so a mid-pipeline failure left partial state that `preprocess` silently used.
+- Fix: fit into a fresh prospective `Preprocessor` and install the fitted steps only after all steps succeed; on error the previous state stays intact.
+- Checks: `cargo test --test preprocessing` 9 passed; full `cargo test` passes; `cargo fmt`/`cargo doc` clean; clippy `-D warnings` fails only on a pre-existing `unused_mut` outside this diff.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
