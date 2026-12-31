@@ -76,5 +76,25 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: validate `limit >= 1` at the top of the function and raise `ValueError("limit must be >= 1")`; add a regression test covering 0, negative values, and `limit=1`.
 - Checks: focused test 1 passed; adapter tests 14 passed; full suite 211 passed / 10 skipped; privacy scan passed.
 
+### stackshy/cloudemu #2375 — allow + and @ in OCI user names
+- Issue: [#2336](https://github.com/stackshy/cloudemu/issues/2336)
+- PR: [#2375](https://github.com/stackshy/cloudemu/pull/2375)
+- Branch: `fix/oci-identity-user-name-chars` → `main`
+- Root cause: `validateName` used the stricter compartment/group character set for users too, so `jane@example.com` was rejected with 400.
+- Fix: allow `+` and `@` only for the user kind; keep the stricter set for compartments, groups, dynamic groups, and policies; add tests for accepted user names and rejected group names.
+- Checks: targeted identity tests pass; identity/memstore/errors packages pass; build/vet/gofmt clean.
+
+### jahnavi-s-it/Museum-of-Dead-Tech #6 — keyboard navigation in exhibit modal
+- Issue: [#2](https://github.com/jahnavi-s-it/Museum-of-Dead-Tech/issues/2)
+- PR: [#6](https://github.com/jahnavi-s-it/Museum-of-Dead-Tech/pull/6)
+- Branch: `feat/modal-keyboard-navigation` → `main`
+- Root cause: the exhibit detail `<dialog>` only responded to clicks; there was no keyboard handler for cycling exhibits.
+- Fix: track the current exhibit index on the modal, handle ArrowLeft/ArrowRight only while the modal is open, ignore events from form fields, wrap at both ends, and prevent default scrolling. Added a dependency-free fake-DOM test.
+- Checks: `node --check script.js`; fake-DOM test 13/13 passed.
+
+## Merged
+- [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — merged 2026-12-31.
+- [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — merged 2026-12-31.
+
 ## Notes
-- All PRs above are open at the time of writing; this log is updated as they are reviewed or merged.
+- All PRs above are open at the time of writing unless listed under Merged; this log is updated as they are reviewed or merged.
