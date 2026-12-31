@@ -68,5 +68,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: `fetchFixture` now uses a 60s `fixtureTimeout`; `DefaultTimeout` is unchanged.
 - Checks: `go test ./internal/mcpclient`, `go test ./...` passed.
 
+### jordanrburger/session-bridge #94 — reject non-positive limits
+- Issue: [#69](https://github.com/jordanrburger/session-bridge/issues/69)
+- PR: [#94](https://github.com/jordanrburger/session-bridge/pull/94)
+- Branch: `fix/antigravity-limit` → `main`
+- Root cause: `list_antigravity_sessions(limit=...)` used Python negative slicing for `limit < 0` and returned an empty list for `limit == 0`, both exiting 0.
+- Fix: validate `limit >= 1` at the top of the function and raise `ValueError("limit must be >= 1")`; add a regression test covering 0, negative values, and `limit=1`.
+- Checks: focused test 1 passed; adapter tests 14 passed; full suite 211 passed / 10 skipped; privacy scan passed.
+
 ## Notes
 - All PRs above are open at the time of writing; this log is updated as they are reviewed or merged.
