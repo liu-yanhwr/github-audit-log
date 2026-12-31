@@ -60,5 +60,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: add an accessible live preview that mirrors the backend grouping (`range(0, num_pages, interval)`), showing the file count and final file's page count; clear it on invalid input or mode switch.
 - Checks: Node preview tests 12 passed; pytest template tests 7 passed.
 
+### auditscan-sh/mcpproof #19 — give fixture tests a longer timeout
+- Issue: [#18](https://github.com/auditscan-sh/mcpproof/issues/18)
+- PR: [#19](https://github.com/auditscan-sh/mcpproof/pull/19)
+- Branch: `fix/fixture-timeout` → `main`
+- Root cause: fixture tests spawn a real interpreter, but used the 15s product default timeout; a cold `node.exe` launch on Windows could exceed it.
+- Fix: `fetchFixture` now uses a 60s `fixtureTimeout`; `DefaultTimeout` is unchanged.
+- Checks: `go test ./internal/mcpclient`, `go test ./...` passed.
+
 ## Notes
 - All PRs above are open at the time of writing; this log is updated as they are reviewed or merged.
