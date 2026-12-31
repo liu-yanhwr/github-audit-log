@@ -148,6 +148,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: fit into a fresh prospective `Preprocessor` and install the fitted steps only after all steps succeed; on error the previous state stays intact.
 - Checks: `cargo test --test preprocessing` 9 passed; full `cargo test` passes; `cargo fmt`/`cargo doc` clean; clippy `-D warnings` fails only on a pre-existing `unused_mut` outside this diff.
 
+### cmccomb/rust-automl #106 — classification example that reloads probabilities
+- Issue: [#99](https://github.com/cmccomb/rust-automl/issues/99)
+- PR: [#106](https://github.com/cmccomb/rust-automl/pull/106)
+- Branch: `docs/classification-example` → `main`
+- Change: new `examples/classification_persistence.rs` fits a decision tree on labels 2 and 7, saves it to a temp path, reloads it, and asserts raw-feature predictions, class labels, and the probability matrix match; `src/cookbook.rs` embeds the example and `docs/persistence.md` links it.
+- Checks: `cargo run --example classification_persistence` exit 0; `cargo test` 11 unit + 120 integration + 36 doctests pass; `cargo fmt --check` clean; clippy fails only on a pre-existing lint outside the diff.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
