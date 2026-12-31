@@ -36,5 +36,21 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: a CLI-side clamp check warns on stderr for values above 10 or below 1, using `_MAX_RUNS` from the orchestrator as the single source of truth; `--json` stdout stays valid.
 - Checks: targeted tests 5 passed; full suite 586 passed (30 pre-existing Windows-unsupported failures); `ruff` passed.
 
+### decimal-labs/decimalai-python #42 — add `--version` to skills pull
+- Issue: [#9](https://github.com/decimal-labs/decimalai-python/issues/9)
+- PR: [#42](https://github.com/decimal-labs/decimalai-python/pull/42)
+- Branch: `feat/skills-pull-version` → `main`
+- Root cause: `skills pull` always fetched the latest version; the registry client already supported a `version` query parameter.
+- Fix: add `--version/-v` and pass it through to the registry bundle request; default behavior unchanged.
+- Checks: 7 new tests passed; 197 passed in the skills_pm suite (1 pre-existing Windows newline failure); client tests 225 passed.
+
+### ijaidev/gojent #182 — fail closed on invalid Anthropic ToolChoice
+- Issue: [#169](https://github.com/ijaidev/gojent/issues/169)
+- PR: [#182](https://github.com/ijaidev/gojent/pull/182)
+- Branch: `fix/anthropic-tool-choice` → `main`
+- Root cause: `convertTools` built a declared-tool name map but did not pass it to `convertToolChoice`, so an undeclared forced tool could reach the Messages API; unknown modes with no tools were silently dropped.
+- Fix: pass the declared names map, reject undeclared forced names and unknown modes with `llm.ErrUnsupported`; add offline unit tests and changelog entry.
+- Checks: `go test ./...`, `go test -race ./...`, `go vet ./...`, `go build ./...`, `gofmt` clean.
+
 ## Notes
 - All PRs above are open at the time of writing; this log is updated as they are reviewed or merged.
