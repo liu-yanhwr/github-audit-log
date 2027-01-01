@@ -163,6 +163,22 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: route a single `@agent` mention to that agent's open handoff (answering a `needs_input` question or adding a follow-up), ask for a reply choice when several agents/handoffs are waiting, and update the desk composer/docs to match.
 - Checks: `py_compile` passed; pytest rules tests 31 passed; vitest messages tests 18 passed; full Postgres/web typecheck suite not run on this offline host.
 
+### Tejo0507/anyface #432 — show subcommand usage after unknown option
+- Issue: [#153](https://github.com/Tejo0507/anyface/issues/153)
+- PR: [#432](https://github.com/Tejo0507/anyface/pull/432)
+- Branch: `fix/cli-subcommand-usage` → `main`
+- Root cause: an unknown option after a subcommand was reported by the top-level parser, printing the whole program's usage instead of the subcommand's.
+- Fix: record subcommand parsers and use `parse_known_args` so the error names the command and shows its own usage.
+- Checks: pytest 336 passed / 140 skipped; ruff clean; mypy no errors in the changed file; rebased after upstream #425 landed.
+
+### Tejo0507/anyface #433 — keep empty list items in the web form
+- Issue: [#346](https://github.com/Tejo0507/anyface/issues/346)
+- PR: [#433](https://github.com/Tejo0507/anyface/pull/433)
+- Branch: `fix/web-list-empty-default` → `main`
+- Root cause: the web form wrote list values one item per line and read them back with `splitlines()`, dropping empty lines.
+- Fix: render/parse list defaults with empty items or embedded line breaks as JSON so the default round-trips unchanged; normal lists stay unchanged.
+- Checks: pytest 337 passed / 140 skipped; ruff clean; mypy no errors in the changed file.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
