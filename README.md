@@ -224,6 +224,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: use `difflib.get_close_matches` to append "Did you mean ...?" for mistyped commands, options (including `--opt=value` and server flags), and choices; unrelated typos get no hint and exit code stays 2.
 - Checks: full pytest 524 passed / 32 skipped; ruff and mypy checks per agent.
 
+### Tejo0507/anyface #451 — suggest closest function name in launcher
+- Issue: [#332](https://github.com/Tejo0507/anyface/issues/332)
+- PR: [#451](https://github.com/Tejo0507/anyface/pull/451)
+- Branch: `feat/launcher-function-suggestion` → `main`
+- Change: `anyface tools.py:reszie` now lists available public functions and appends `Did you mean 'resize'?` using the shared `closest_name()` helper; far-off names get no suggestion; list is capped at 10 with `and N more`.
+- Checks: test_launcher 14 passed; full pytest 528 passed / 32 skipped; ruff check/format clean; mypy clean.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
