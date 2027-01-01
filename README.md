@@ -179,6 +179,21 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: render/parse list defaults with empty items or embedded line breaks as JSON so the default round-trips unchanged; normal lists stay unchanged.
 - Checks: pytest 337 passed / 140 skipped; ruff clean; mypy no errors in the changed file.
 
+### kimgranlund/stemma #1363 — report overlapsLeft only for real overlaps
+- Issue: [#1361](https://github.com/kimgranlund/stemma/issues/1361)
+- PR: [#1363](https://github.com/kimgranlund/stemma/pull/1363)
+- Branch: `fix/overlaps-left-real` → `main`
+- Root cause: `unionPreview` derived `overlapsLeft` from `pathOps.union(closed).changed`, which is true for clockwise outer paths even when nothing overlaps.
+- Fix: compare shapes via `pathsOverlap(closed)` after flattening/keying paths, so direction/start point/curve representation no longer causes false positives.
+- Checks: drawing 38/38, pathops 12/12, session 62/62, ops/script 74/74, quadratic/plan 115/115, drawing-union eval 2/2, lint selftest passed.
+
+### olo-labs/olo #895 — document Python and JSON project detection
+- Issue: [#887](https://github.com/olo-labs/olo/issues/887)
+- PR: [#895](https://github.com/olo-labs/olo/pull/895)
+- Branch: `docs/cli-python-json-detection` → `main`
+- Change: document `pyproject.toml` and `toolgate.json` detectors in the CLI README, matching `tool-sdk/cli/src/project.rs`.
+- Checks: docs-only; markers verified against source.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
@@ -186,6 +201,8 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - [esploro-group/carveout #137](https://github.com/esploro-group/carveout/pull/137) — merged 2026-12-31.
 - [Tejo0507/anyface #389](https://github.com/Tejo0507/anyface/pull/389) — merged 2026-12-31.
 - [wuisabel-gif/MemWhale #1040](https://github.com/wuisabel-gif/MemWhale/pull/1040) — merged 2026-12-31.
+- [Tejo0507/anyface #432](https://github.com/Tejo0507/anyface/pull/432) — merged 2027-01-01.
+- [Tejo0507/anyface #433](https://github.com/Tejo0507/anyface/pull/433) — merged 2027-01-01.
 
 ## Notes
 - All PRs above are open at the time of writing unless listed under Merged; this log is updated as they are reviewed or merged.
