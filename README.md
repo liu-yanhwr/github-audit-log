@@ -194,6 +194,14 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: document `pyproject.toml` and `toolgate.json` detectors in the CLI README, matching `tool-sdk/cli/src/project.rs`.
 - Checks: docs-only; markers verified against source.
 
+### cmccomb/human_regex #27 — handle empty alternatives in `logical::or`
+- Issue: [#26](https://github.com/cmccomb/human_regex/issues/26)
+- PR: [#27](https://github.com/cmccomb/human_regex/pull/27)
+- Branch: `fix/empty-alternation` → `main`
+- Root cause: `logical::or` read `options[0]` directly and panicked on an empty alternatives slice.
+- Fix: empty `or` now returns `(?:[^\s\S])`, a non-capturing class that never matches; doc comment/doctest added.
+- Checks: `cargo test --test patch_regressions` 11 passed; full `cargo test` including 3 examples and 66 doctests passed; `cargo fmt --check` clean.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
