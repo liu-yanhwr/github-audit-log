@@ -202,6 +202,14 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: empty `or` now returns `(?:[^\s\S])`, a non-capturing class that never matches; doc comment/doctest added.
 - Checks: `cargo test --test patch_regressions` 11 passed; full `cargo test` including 3 examples and 66 doctests passed; `cargo fmt --check` clean.
 
+### magoon-labs/gamelord #673 — keep Library buttons visible with long paths
+- Issue: [#668](https://github.com/magoon-labs/gamelord/issues/668)
+- PR: [#673](https://github.com/magoon-labs/gamelord/pull/673)
+- Branch: `fix/library-path-overflow` → `main`
+- Root cause: the Settings layout row was a grid item with default `min-width: auto`, so a long ROM path expanded the grid column beyond the dialog and `overflow-hidden` clipped the buttons.
+- Fix: add `min-w-0` to the layout row so the existing `truncate` on the path takes effect and the action buttons stay visible.
+- Checks: renderer vitest 219 passed; desktop typecheck/lint/format clean; headless Chromium layout check with a 193-char path confirmed buttons visible and path truncated.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
