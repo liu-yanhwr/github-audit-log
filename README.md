@@ -253,6 +253,20 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: catch `KeyboardInterrupt` in `run_cli()` and exit 130 without a traceback for sync, async, and streaming paths; cancel/drain tasks only when not already done.
 - Checks: targeted/full pytest and mypy per PR; manual smoke confirmed exit 130 for sync/async/generator.
 
+### olo-labs/olo #898 — explain Git-hook prerequisites before first commit
+- Issue: [#891](https://github.com/olo-labs/olo/issues/891)
+- PR: [#898](https://github.com/olo-labs/olo/pull/898)
+- Branch: `docs/git-hook-prerequisites` → `main`
+- Change: scope the "no Docker needed" advice to fresh clones and explain that existing checkouts with `npm ci`-installed hooks need Docker/browser tooling before the first docs commit, linking to the foundation guide.
+- Checks: docs link checker 11 tests passed; check_links 481 files passed; quality.py passed; git diff --check clean.
+
+### Ibrahem-al/loadcap #269 — use the Maven wrapper in VS Code extension
+- Issue: [#263](https://github.com/Ibrahem-al/loadcap/issues/263)
+- PR: [#269](https://github.com/Ibrahem-al/loadcap/pull/269)
+- Branch: `fix/vscode-maven-wrapper` → `main`
+- Change: make the VS Code extension invoke `./mvnw` instead of a bare `mvn` build; add a regression test.
+- Checks: `node --test test.js` 8 pass; reverting the fix makes the new test fail.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
@@ -264,6 +278,7 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - [Tejo0507/anyface #433](https://github.com/Tejo0507/anyface/pull/433) — merged 2027-01-01.
 - [Tejo0507/anyface #442](https://github.com/Tejo0507/anyface/pull/442) — merged 2027-01-01.
 - [Tejo0507/anyface #451](https://github.com/Tejo0507/anyface/pull/451) — merged 2027-01-01.
+- [Tejo0507/anyface #459](https://github.com/Tejo0507/anyface/pull/459) — merged 2027-01-01.
 
 ## Notes
 - All PRs above are open at the time of writing unless listed under Merged; this log is updated as they are reviewed or merged.
