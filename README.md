@@ -210,6 +210,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: add `min-w-0` to the layout row so the existing `truncate` on the path takes effect and the action buttons stay visible.
 - Checks: renderer vitest 219 passed; desktop typecheck/lint/format clean; headless Chromium layout check with a 193-char path confirmed buttons visible and path truncated.
 
+### olo-labs/olo #896 — correct starter-template license docs
+- Issue: [#888](https://github.com/olo-labs/olo/issues/888)
+- PR: [#896](https://github.com/olo-labs/olo/pull/896)
+- Branch: `docs/starter-license-headers` → `main`
+- Change: correct the starter README claim that templates carry no license header; document that Python templates and Gradle bootstrap scripts retain the OLO Labs copyright/Apache-2.0 SPDX notice.
+- Checks: docs-only; verified against the checked-in starter files.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
