@@ -267,6 +267,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: make the VS Code extension invoke `./mvnw` instead of a bare `mvn` build; add a regression test.
 - Checks: `node --test test.js` 8 pass; reverting the fix makes the new test fail.
 
+### Tejo0507/anyface #475 — give tools a `--version` option
+- Issue: [#154](https://github.com/Tejo0507/anyface/issues/154)
+- PR: [#475](https://github.com/Tejo0507/anyface/pull/475)
+- Branch: `feat/tool-version-option` → `main`
+- Change: `App(title=..., version=...)` adds a tool-level `--version` that prints `<prog> <version>` and exits 0; the version also reaches the REST/OpenAPI `info.version`; without a version, behavior is unchanged.
+- Checks: full pytest, mypy, and CLI/API/OpenAPI/web/serve version tests per agent.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
