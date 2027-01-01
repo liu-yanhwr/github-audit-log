@@ -231,6 +231,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: `anyface tools.py:reszie` now lists available public functions and appends `Did you mean 'resize'?` using the shared `closest_name()` helper; far-off names get no suggestion; list is capped at 10 with `and N more`.
 - Checks: test_launcher 14 passed; full pytest 528 passed / 32 skipped; ruff check/format clean; mypy clean.
 
+### olo-labs/olo #897 — qualify premium-model troubleshooting advice
+- Issue: [#890](https://github.com/olo-labs/olo/issues/890)
+- PR: [#897](https://github.com/olo-labs/olo/pull/897)
+- Branch: `docs/troubleshooting-premium-model` → `main`
+- Change: correct the troubleshooting row to say premium is inactive only in local-first configurations that leave it unattached; active three-tier configurations such as `portable-summary` include the premium OpenRouter deployment, with a link to the model guide.
+- Checks: docs link checker 11 tests passed; check_links 481 files passed; quality.py passed; git diff --check clean.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
