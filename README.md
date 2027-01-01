@@ -238,6 +238,14 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: correct the troubleshooting row to say premium is inactive only in local-first configurations that leave it unattached; active three-tier configurations such as `portable-summary` include the premium OpenRouter deployment, with a link to the model guide.
 - Checks: docs link checker 11 tests passed; check_links 481 files passed; quality.py passed; git diff --check clean.
 
+### cmccomb/mocktave #21 — robust dense matrix parsing
+- Issue: [#19](https://github.com/cmccomb/mocktave/issues/19)
+- PR: [#21](https://github.com/cmccomb/mocktave/pull/21)
+- Branch: `fix/dense-matrix-tokenization` → `main`
+- Root cause: dense matrix data removed only the first space and split on single spaces, so repeated whitespace produced empty tokens that became `NaN` and shifted entries; too few tokens panicked.
+- Fix: tokenize with `split_whitespace()` and fill declared `rows x columns` by position, ignoring extras and leaving missing cells at `0.0`.
+- Checks: `cargo test --lib --tests` 10 unit + 2 integration passed; `cargo fmt --check` clean; doctests requiring Docker fail pre-existing.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
