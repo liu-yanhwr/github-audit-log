@@ -246,6 +246,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Fix: tokenize with `split_whitespace()` and fill declared `rows x columns` by position, ignoring extras and leaving missing cells at `0.0`.
 - Checks: `cargo test --lib --tests` 10 unit + 2 integration passed; `cargo fmt --check` clean; doctests requiring Docker fail pre-existing.
 
+### Tejo0507/anyface #459 — exit quietly with 130 on Ctrl+C
+- Issue: [#443](https://github.com/Tejo0507/anyface/issues/443)
+- PR: [#459](https://github.com/Tejo0507/anyface/pull/459)
+- Branch: `fix/cli-ctrl-c-exit` → `main`
+- Change: catch `KeyboardInterrupt` in `run_cli()` and exit 130 without a traceback for sync, async, and streaming paths; cancel/drain tasks only when not already done.
+- Checks: targeted/full pytest and mypy per PR; manual smoke confirmed exit 130 for sync/async/generator.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
