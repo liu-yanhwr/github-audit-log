@@ -217,6 +217,13 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: correct the starter README claim that templates carry no license header; document that Python templates and Gradle bootstrap scripts retain the OLO Labs copyright/Apache-2.0 SPDX notice.
 - Checks: docs-only; verified against the checked-in starter files.
 
+### Tejo0507/anyface #442 — suggest closest name after CLI typo
+- Issue: [#152](https://github.com/Tejo0507/anyface/issues/152)
+- PR: [#442](https://github.com/Tejo0507/anyface/pull/442)
+- Branch: `feat/cli-typo-suggestions` → `main`
+- Change: use `difflib.get_close_matches` to append "Did you mean ...?" for mistyped commands, options (including `--opt=value` and server flags), and choices; unrelated typos get no hint and exit code stays 2.
+- Checks: full pytest 524 passed / 32 skipped; ruff and mypy checks per agent.
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
