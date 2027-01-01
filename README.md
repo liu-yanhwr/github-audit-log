@@ -274,6 +274,21 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - Change: `App(title=..., version=...)` adds a tool-level `--version` that prints `<prog> <version>` and exits 0; the version also reaches the REST/OpenAPI `info.version`; without a version, behavior is unchanged.
 - Checks: full pytest 559 passed / 32 skipped (baseline 540 passed); ruff check/format clean; mypy clean (33 files).
 
+### 25mohit/tv-info #31 — tie People filter preview to latest typed name
+- Issue: [#29](https://github.com/25mohit/tv-info/issues/29)
+- PR: [#31](https://github.com/25mohit/tv-info/pull/31)
+- Branch: `fix/people-filter-preview-lifecycle` → `main`
+- Root cause: the inline name-search preview had its own request lifecycle, so a failed lookup left stale people selectable and a late response could replace a newer result.
+- Fix: reuse the repository's shared `SearchLifecycle`, which already keeps UI state tied to the most recent query; clear stale matches immediately and ignore cancelled/superseded responses.
+- Checks: 12 regression tests passed (stale clearing, abort handling, out-of-order responses, error vs empty, pending-query filtering).
+
+### ostrojs/http #50 — unit tests for Request input and Response helpers
+- Issue: [#45](https://github.com/ostrojs/http/issues/45)
+- PR: [#50](https://github.com/ostrojs/http/pull/50)
+- Branch: `test/http-helper-unit-tests` → `master`
+- Change: test-only additions covering `Request.only()`/`except()`/`boolean()`/`input()` edge cases (missing keys, nested objects, boolean string parsing, falsy defaults) and `Response` `json()`/`download()`/`attachment()`/`status()`/`header()`/`type()`/`removeHeader()`/`append()`/`vary()` helpers.
+- Checks: `npm test` 7 suites / 105 tests passed, 0 failed; `npm run build` passed (lint:check + ostro-build).
+
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
 - [decimal-labs/skillevaluation #8](https://github.com/decimal-labs/skillevaluation/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
