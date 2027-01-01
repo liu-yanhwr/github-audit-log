@@ -233,6 +233,7 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - [wuisabel-gif/MemWhale #1040](https://github.com/wuisabel-gif/MemWhale/pull/1040) — merged 2026-12-31.
 - [Tejo0507/anyface #432](https://github.com/Tejo0507/anyface/pull/432) — merged 2027-01-01.
 - [Tejo0507/anyface #433](https://github.com/Tejo0507/anyface/pull/433) — merged 2027-01-01.
+- [Tejo0507/anyface #442](https://github.com/Tejo0507/anyface/pull/442) — merged 2027-01-01.
 
 ## Notes
 - All PRs above are open at the time of writing unless listed under Merged; this log is updated as they are reviewed or merged.
