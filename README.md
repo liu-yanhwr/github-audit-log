@@ -272,7 +272,7 @@ Public, human-readable notes for the open-source fixes I submit. Each entry link
 - PR: [#475](https://github.com/Tejo0507/anyface/pull/475)
 - Branch: `feat/tool-version-option` → `main`
 - Change: `App(title=..., version=...)` adds a tool-level `--version` that prints `<prog> <version>` and exits 0; the version also reaches the REST/OpenAPI `info.version`; without a version, behavior is unchanged.
-- Checks: full pytest, mypy, and CLI/API/OpenAPI/web/serve version tests per agent.
+- Checks: full pytest 559 passed / 32 skipped (baseline 540 passed); ruff check/format clean; mypy clean (33 files).
 
 ## Landed / Merged
 - [decimal-labs/agentversion #8](https://github.com/decimal-labs/agentversion/pull/8) — landed on main by the maintainer 2026-12-31; credited as co-author.
